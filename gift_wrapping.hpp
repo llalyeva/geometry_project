@@ -6,3 +6,4 @@
 std::vector<sf::Vector2f> giftWrapping(
     const std::vector<sf::Vector2f>& points
 );
+

@@ -1,28 +1,48 @@
 #include "gift_wrapping.hpp"
-#include <iostream>
+#include "orientation.hpp"
 
 std::vector<sf::Vector2f> giftWrapping(
     const std::vector<sf::Vector2f>& points
 )
 {
-    std::vector<sf::Vector2f> hull;
-
-    // Gift Wrapping algorithm will go here
-    // find extrema
-
-    int leftmost = 0;
-
-    for (int i = 1; i < points.size() ; i++){
-
-        if (points[i].x < points[leftmost].x){
-            leftmost = i;
-        }
-        
+    if (points.size() < 3) {
+        return {};
     }
 
-    std::cout << "Leftmost point: "
-          << points[leftmost].x << ", "
-          << points[leftmost].y << std::endl;
+    std::vector<sf::Vector2f> hull;
+
+    int leftmost = 0;
+    for (int i = 1; i < points.size(); i++) {
+
+        if (points[i].x < points[leftmost].x) {
+            leftmost = i;
+        }
+    }
+
+    hull.push_back(points[leftmost]);
+
+    int curr = leftmost;
+    while (true)
+    {
+        int j = (curr + 1) % points.size();
+
+        for (int i = 0; i < points.size(); i++)
+        {
+            float a = orientation(points[curr], points[j], points[i]);
+            if (a > 0)
+            {
+                j = i;
+            }
+        }
+
+        if (j == leftmost)
+        {
+            break;
+        }
+
+        hull.push_back(points[j]);
+        curr = j;
+    }
 
     return hull;
 }
